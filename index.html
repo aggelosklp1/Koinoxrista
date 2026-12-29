@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Κοινόχρηστα, με απλά λόγια</title>
+<style>
+:root{color-scheme:light dark;--bg:#eef0f2;--card:#fff;--ink:#17222e;--mut:#56636f;--line:#d5dbe0;--acc:#12664f;--on:#fff;--up:#b3381f}
+@media(prefers-color-scheme:dark){:root{--bg:#121a22;--card:#1b2631;--ink:#eaf0f4;--mut:#9eacb9;--line:#31404e;--acc:#5fceac;--on:#08231b;--up:#ff957d}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:480px;margin:auto;padding:16px 16px calc(110px + env(safe-area-inset-bottom))}
+h1{font-size:2rem;line-height:1.1;letter-spacing:-.02em;margin:12px 0}h2{font-size:1.15rem;margin:28px 0 8px}
+p{margin:8px 0}.mut{color:var(--mut);font-size:.9rem}a{color:var(--acc)}
+button,input,select{font:inherit;color:inherit;min-height:44px;border-radius:10px}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);padding:8px 14px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.link{background:none;border:0;color:var(--acc);text-decoration:underline;padding:8px 0}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.main{display:block;width:100%;max-width:448px;margin:auto;background:var(--acc);color:var(--on);border:0;font-weight:700;min-height:54px}
+.total{font-size:4.2rem;font-weight:800;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.up{color:var(--up);font-weight:700}.down{color:var(--acc);font-weight:700}
+.note{border-left:4px solid var(--acc);padding:4px 12px;margin:12px 0}.err{border-color:var(--up);color:var(--up)}
+.house{margin:20px 8px 0;border-bottom:6px solid var(--ink)}
+.roof{height:10px;margin:0 -8px;background:var(--ink);border-radius:3px}
+.floor{display:flex;width:100%;justify-content:space-between;align-items:center;gap:8px;text-align:left;border:0;border-radius:0;border-bottom:3px solid var(--ink);padding:14px 14px 8px;background:var(--card) repeating-linear-gradient(90deg,var(--c) 0 14px,transparent 14px 18px) top/100% 9px no-repeat}
+.floor b{white-space:nowrap;font-size:1.2rem}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}.split b{display:block;font-size:1.35rem}
+details,.box{background:var(--card);border-radius:12px;padding:12px 14px;margin:8px 0}
+summary{cursor:pointer;display:flex;justify-content:space-between;gap:8px;min-height:32px}summary span:last-child{text-align:right}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row>.full{grid-column:1/-1;display:flex;gap:8px}
+select,input{width:100%;min-width:0;border:1px solid var(--line);background:var(--bg);padding:8px 10px}
+input{font-size:1.1rem;color:var(--ink)}input[aria-invalid=true]{border:2px solid var(--up)}label{font-size:.85rem;color:var(--mut)}
+.chart{display:flex;align-items:flex-end;gap:4px;margin:12px 0}.chart div{flex:1;text-align:center;min-width:0}.chart i{display:block;background:var(--acc);border-radius:4px 4px 0 0}.chart small{display:block;font-size:.65rem}
+#toast{position:fixed;left:16px;right:16px;bottom:96px;margin:auto;max-width:360px;background:var(--ink);color:var(--bg);padding:12px;border-radius:10px;text-align:center}
+header{display:flex;justify-content:space-between;align-items:center;max-width:1040px;margin:auto;padding:calc(8px + env(safe-area-inset-top)) 16px 0}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;flex:none}
+.logo,nav button{display:flex;align-items:center;gap:6px;border:0;background:none}.logo{padding:0;font-weight:800}.logo svg{width:34px;height:34px;fill:var(--acc);stroke:none}.logo .w{fill:var(--bg)}
+nav{display:flex;gap:2px}nav button{padding:8px 10px}nav [aria-current],[aria-pressed=true]{background:var(--card);color:var(--acc);box-shadow:inset 0 -3px var(--acc)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.tiles button{text-align:left;padding:16px;border-radius:16px;transition:transform .2s,border-color .2s}.tiles button:hover{transform:translateY(-4px);border-color:var(--acc)}.tiles svg{width:30px;height:30px;color:var(--acc)}.tiles b,.tiles small{display:block}.tiles small{color:var(--mut)}
+.big .floor{min-height:64px}.win{width:40%;height:22px;background:repeating-linear-gradient(90deg,var(--c) 0 16px,transparent 16px 30px);opacity:.45}
+.cal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;perspective:700px}.calh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:1.4rem}
+.day{min-height:78px;border-radius:14px;background:linear-gradient(0deg,color-mix(in srgb,var(--acc) 25%,var(--card)) var(--h),var(--card) var(--h));transition:transform .2s}.day:hover{transform:scale(1.07)}.day span,.day b{display:block}.day:not(.has){border-style:dashed;color:var(--mut)}
+.story{background:var(--c);color:#fff;border-radius:24px;min-height:60vh;padding:20px;display:flex;flex-direction:column;justify-content:center;text-align:center;font-size:1.25rem;overflow:hidden}.story strong{font-size:clamp(2.2rem,9vw,4.5rem);line-height:1.05;overflow-wrap:anywhere}.prog{display:flex;gap:4px;margin-bottom:auto}.prog i{flex:1;height:4px;background:#fff5}.prog .on{background:#fff}.story>:last-child{margin-bottom:auto}
+label{display:block;margin:8px 0}
+.in>*{animation:in .4s both}.in .floor{animation:rise .5s both;animation-delay:calc(var(--d,0)*90ms)}.in .day{animation:flip .5s both;animation-delay:calc(var(--d)*55ms)}.in .chart i{animation:grow .7s both;transform-origin:bottom}.in .story strong{animation:pop .6s .15s both}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}@keyframes rise{from{opacity:0;transform:translateY(-30px)}}@keyframes flip{from{opacity:0;transform:rotateX(-90deg)}}@keyframes grow{from{transform:scaleY(0)}}@keyframes pop{from{opacity:0;transform:scale(.6)}}
+
+@media(min-width:860px){main{max-width:1040px}.two{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}h1{font-size:2.8rem}.story{max-width:640px;margin:auto}}
+[data-theme=light]{color-scheme:light;--bg:#eef0f2;--card:#fff;--ink:#17222e;--mut:#56636f;--line:#d5dbe0;--acc:#12664f;--on:#fff;--up:#b3381f}
+[data-theme=dark]{color-scheme:dark;--bg:#121a22;--card:#1b2631;--ink:#eaf0f4;--mut:#9eacb9;--line:#31404e;--acc:#5fceac;--on:#08231b;--up:#ff957d}
+[data-size=big] body{font-size:20px}[data-motion=off] *{animation:none!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.steps{padding-left:22px}.steps li{margin:8px 0;font-weight:600}.story{touch-action:pan-y;user-select:none}
+.floor{transition:filter .2s}.floor[data-a]:hover{filter:brightness(1.08)}.floor[data-a] .win{width:60px;flex:none;margin-left:auto}
+.floor.lit .win{opacity:1;background:repeating-linear-gradient(90deg,#ffd45c 0 16px,transparent 16px 30px);filter:drop-shadow(0 0 6px #ffd45c)}
+.load .floor{justify-content:space-around;min-height:54px}.in.in .load .win,.load .win{animation:glow 1.4s infinite;animation-delay:calc(var(--d)*.25s)}@keyframes glow{50%{opacity:1;background:#ffd45c}}
+@media(max-width:600px){header{flex-wrap:wrap}header nav{width:100%;justify-content:space-between}header nav button{flex-direction:column;gap:2px;font-size:.68rem;padding:6px 3px}header nav span{display:inline}}
+</style>
+</head>
+<body>
+<header id="top"></header>
+<main id="app"></main>
+<div id="toast" role="status" hidden></div>
+<script>
+// [όνομα, ποιος συνήθως πληρώνει (t/o/d), εξήγηση, χρώμα]
+const T={
+heat:['Θέρμανση','t','Πετρέλαιο ή αέριο της κεντρικής θέρμανσης. Μοιράζεται συνήθως με ειδικά χιλιοστά ή με ωρομετρητές, και μπορεί να έχει πάγιο ακόμη κι αν δεν την άναψες.','#c4602d'],
+power:['Ρεύμα κοινοχρήστων','t','Το ρεύμα για σκάλες, είσοδο, ανελκυστήρα και άλλους κοινούς χώρους.','#c99a12'],
+water:['Νερό','t','Νερό για κοινούς χώρους ή, σε κτίρια με έναν μετρητή, και για τα διαμερίσματα.','#2f6d9e'],
+clean:['Καθαριότητα','t','Καθάρισμα της εισόδου, της σκάλας και των κοινών χώρων, και τα υλικά του.','#4d8a67'],
+lift:['Συντήρηση ανελκυστήρα','t','Ο τακτικός έλεγχος του ανελκυστήρα από συντηρητή.','#6b5b95'],
+liftfix:['Επισκευή ανελκυστήρα','o','Έκτακτη βλάβη ή αλλαγή εξαρτήματος, πέρα από την τακτική συντήρηση.','#8a3f73'],
+fix:['Επισκευή κτιρίου','o','Έκτακτες εργασίες, π.χ. σε σωλήνες, ταράτσα ή πρόσοψη.','#9a4a3a'],
+admin:['Αμοιβή διαχείρισης','t','Η αμοιβή του διαχειριστή ή της εταιρείας που βγάζει τα κοινόχρηστα.','#51707a'],
+reserve:['Αποθεματικό','d','Χρήματα που μαζεύονται στην άκρη για μελλοντικά έξοδα. Ποιος πληρώνει εξαρτάται από τον σκοπό τους και το μισθωτήριο.','#6e7b32'],
+general:['Γενικά κοινόχρηστα','t','Η ομάδα των τακτικών εξόδων, όπως ρεύμα και καθαριότητα, σε ένα ποσό.','#3f7f7a'],
+owners:['Δαπάνες ιδιοκτητών','o','Έξοδα που ο λογαριασμός χρεώνει ξεχωριστά στους ιδιοκτήτες.','#7a5a3a'],
+other:['Άλλη χρέωση','d','Δεν ανήκει στις συνηθισμένες κατηγορίες. Ζήτησε από τον διαχειριστή να σου πει τι είναι.','#777f87']};
+const WHO={t:'ενοικιαστής',o:'ιδιοκτήτης',d:'εξαρτάται'};
+const SAMPLE=[['heat','62,40','38,10'],['power','8,90','7,60'],['clean','12,00','12,00'],['lift','6,50','6,50'],['liftfix','24,00','0,00'],['admin','5,00','5,00'],['reserve','10,00','10,00']];
+const KEY='koinoxrista-h';
+const nowM=()=>new Date().toLocaleDateString('sv').slice(0,7);
+const shift=(m,d)=>{const [y,n]=m.split('-').map(Number),t=y*12+n-1+d;return Math.floor(t/12)+'-'+String(t%12+1).padStart(2,'0')};
+const mName=(m,f='long')=>new Date(m+'-15').toLocaleDateString('el-GR',{month:f,year:f=='long'?'numeric':'2-digit'});
+const clean=a=>(Array.isArray(a)?a:[]).filter(r=>r&&/^\d{4}-(0[1-9]|1[0-2])$/.test(r.m)&&Array.isArray(r.items)).map(r=>({m:r.m,items:r.items.map(([k,c,n])=>{const i=item([k,c,'',n]);return [i.k,i.c,i.n]})})).sort((a,b)=>a.m<b.m?-1:1);
+function load(){try{return clean(JSON.parse(localStorage.getItem(KEY)))}catch{return []}}
+function put(h){try{localStorage.setItem(KEY,JSON.stringify(clean(h)));return true}catch{toast('Η συσκευή δεν επιτρέπει αποθήκευση.');return false}}
+const rec=()=>({m:S.m,items:S.items.filter(i=>i.c).map(i=>[i.k,i.c,i.n])});
+function history_(){if(!S.sample)return load();
+const past=[[18,9.1],[0,8.4],[0,7.9],[14.5,8.2],[38.1,7.6]].map(([h,w],x)=>({m:shift('2026-12',x-5),items:[['heat',String(h)],['power',String(w)],['clean','12'],['lift','6.5'],['admin','5'],['reserve','10']].map(([k,c])=>[k,c.replace('.',','),''])}));
+return clean([...past.filter(r=>r.m!=S.m),rec()])}
+const total=r=>r.items.reduce((a,[,c])=>a+(cents(c)||0),0);
+function open_(m){const h=history_(),a=h.find(r=>r.m==m),b=h.find(r=>r.m==shift(m,-1));const items=a.items.map(([k,c,n])=>item([k,c,'',n]));
+(b?b.items:[]).forEach(([k,c,n])=>{const i=items.find(i=>i.k==k&&i.n==n&&!i.p);if(i)i.p=c;else items.push(item([k,'',c,n]))});S={sample:S.sample,m,items}}
+// [τι μπορεί να απαντήσει, τι να ζητήσεις, πώς πληρώνεις λιγότερα]
+const TIPS={
+heat:['«Ακρίβυνε το καύσιμο» ή «έκανε πιο πολύ κρύο».','Τιμολόγιο καυσίμου (λίτρα και τιμή) και ενδείξεις ωρομετρητών.',['Χαμήλωσε τον θερμοστάτη και τις ώρες λειτουργίας.','Κάνε εξαέρωση στα σώματα και κλείσε χαραμάδες.','Με την πολυκατοικία: συντήρηση καυστήρα και σύγκριση προμηθευτών.']],
+power:['«Ήρθε εκκαθαριστικός λογαριασμός».','Τον λογαριασμό ρεύματος: περίοδο, κιλοβατώρες, έναντι ή εκκαθαριστικός.',['Σβήνε τα κοινόχρηστα φώτα.','Με την πολυκατοικία: LED, αισθητήρες κίνησης, σύγκριση παρόχων.']],
+water:['«Ανέβηκε η κατανάλωση» ή «ο λογαριασμός καλύπτει περισσότερες μέρες».','Τον λογαριασμό νερού με κυβικά και περίοδο.',['Σύντομο ντους και κλειστή βρύση όσο δεν τη χρειάζεσαι.','Έλεγξε καζανάκι και βρύσες για διαρροές.','Με την πολυκατοικία: αν κανείς δεν καταναλώνει και ο μετρητής γυρίζει, υπάρχει διαρροή.']],
+clean:['«Αυξήθηκε η τιμή» ή «έγινε έξτρα καθάρισμα».','Απόδειξη και συμφωνημένη τιμή.',['Με την πολυκατοικία: ζήτησε προσφορές από άλλα συνεργεία.']],
+lift:['«Άλλαξε η τιμή του συμβολαίου».','Το συμβόλαιο συντήρησης και το παραστατικό.',['Με την πολυκατοικία: σύγκρινε προσφορές συντηρητών.']],
+liftfix:['«Ήταν επείγουσα βλάβη».','Τιμολόγιο με περιγραφή βλάβης και ανταλλακτικών.',['Με την πολυκατοικία: δεύτερη προσφορά για μη επείγουσες εργασίες.']],
+fix:['«Ήταν επείγουσα δουλειά».','Τιμολόγιο, προσφορά και απόφαση έγκρισης.',['Με την πολυκατοικία: τουλάχιστον δύο προσφορές πριν από κάθε εργασία.']],
+admin:['«Αναπροσαρμόστηκε η αμοιβή».','Την απόφαση ή τη συμφωνία με την αμοιβή.',['Με την πολυκατοικία: σύγκρινε εταιρείες διαχείρισης.']],
+reserve:['«Το χρειαζόμαστε για μελλοντικά έξοδα».','Υπόλοιπο ταμείου, κινήσεις και απόφαση.',['Με την πολυκατοικία: συμφωνήστε ποσό-στόχο.']],
+general:['«Ανέβηκαν τα τρέχοντα έξοδα».','Την ανάλυση των εξόδων της ομάδας.',['Ζήτα ανάλυση, για να δεις ποια γραμμή ανέβηκε.']],
+owners:['«Έγινε εργασία στο κτίριο».','Τιμολόγιο και απόφαση έγκρισης.',['Με την πολυκατοικία: δύο προσφορές πριν από κάθε εργασία.']],
+other:['«Ήταν έκτακτο έξοδο».','Παραστατικό με σαφή περιγραφή.',['Ζήτα να μάθεις τι είναι και αν θα επαναληφθεί.']]};
+let S={items:[],sample:false},screen='home',error='';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
+const item=([k,c='',p='',n=''])=>({k:T[k]?k:'other',c:String(c),p:String(p),n:String(n)});
+// ποσά σε λεπτά (ακέραιοι): '' = κενό, NaN = λάθος
+function cents(v){v=v.replace(/[€\s]/g,'');if(!v)return '';if(v.includes(','))v=v.replace(/\./g,'').replace(',','.');return /^-?\d+(\.\d{1,2})?$/.test(v)?Math.round(v*100):NaN}
+const eur=c=>(c/100).toLocaleString('el-GR',{style:'currency',currency:'EUR'});
+const name=i=>i.k=='other'&&i.n?i.n:T[i.k][0];
+const vsRec=()=>S.vs&&history_().find(r=>r.m==S.vs);
+function rows(){const v=vsRec();if(!v)return S.items;const left=[...v.items];const a=S.items.map(i=>{const x=left.findIndex(y=>y[0]==i.k&&y[2]==i.n);return {...i,p:x<0?'':left.splice(x,1)[0][1]}});return [...a,...left.map(([k,c,n])=>item([k,'',c,n]))]}
+const data=()=>rows().filter(i=>i.c||i.p).map(i=>({...i,now:cents(i.c)||0,was:cents(i.p)||0}));
+const typed=()=>S.items.some(i=>i.p),hasPrev=()=>!!vsRec()||typed();
+const vsName=()=>vsRec()?mName(S.vs):'προηγούμενος μήνας';
+const sum=(a,f)=>a.reduce((s,i)=>s+i[f],0);
+function delta(d){return d?`<span class="${d>0?'up':'down'}">${d>0?'▲ +':'▼ −'}${eur(Math.abs(d))}</span>`:'<span class="mut">ίδιο</span>'}
+function store(){if(S.sample)return;const h=load().filter(r=>r.m!=S.m),pm=shift(S.m,-1);
+if(typed()){let b=h.find(r=>r.m==pm);if(!b)h.push(b={m:pm,items:[]});S.items.filter(i=>i.p).forEach(i=>{const x=b.items.find(y=>y[0]==i.k&&y[2]==i.n);if(x)x[1]=i.p;else b.items.push([i.k,i.p,i.n])})}
+put([...h,rec()])}
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(e.t);e.t=setTimeout(()=>e.hidden=true,2500)}
+async function copy(t,msg='Αντιγράφηκε'){try{await navigator.clipboard.writeText(t);toast(msg)}catch{prompt('Αντίγραψε το κείμενο:',t)}}
+function link(){return location.href.split('#')[0]+'#d='+btoa(encodeURIComponent(JSON.stringify([S.sample?1:0,S.items.map(i=>[i.k,i.c,i.p,i.n]),S.m])))}
+function go(s){screen=s;error='';history.pushState({s},'',location.pathname);render();scrollTo(0,0)}
+function questions(){const a=data(),q=[];
+if(hasPrev())a.filter(i=>i.now-i.was>=500).forEach(i=>q.push({k:i.k,t:!i.was?`Καλησπέρα σας. Αυτόν τον μήνα εμφανίζεται η χρέωση «${name(i)}», ${eur(i.now)}. Τι αφορά και μπορώ να δω το σχετικό παραστατικό;`:`Καλησπέρα σας. Στα κοινόχρηστα η χρέωση «${name(i)}» είναι ${eur(i.now)}, ενώ στον λογαριασμό σύγκρισης (${vsName()}) ήταν ${eur(i.was)}. Θα μπορούσατε να μου εξηγήσετε τη διαφορά και να δω το σχετικό παραστατικό;`}));
+if(a.some(i=>i.k=='reserve'&&i.now))q.push({k:'reserve',t:'Καλησπέρα σας. Για ποιον σκοπό μαζεύεται το αποθεματικό και ποιο είναι το σημερινό του υπόλοιπο;'});
+q.push({t:'Καλησπέρα σας. Με ποια χιλιοστά υπολογίστηκε το μερίδιο του διαμερίσματός μου αυτόν τον μήνα;'},{t:'Καλησπέρα σας. Θα μπορούσα να δω τα παραστατικά των εξόδων αυτού του μήνα; Ευχαριστώ πολύ.'});return q}
+const bar=(a,t)=>`<div class="bar"><button class="main" data-a="${a}">${t}</button></div>`;
+const back='<button class="link" data-a="back">‹ Πίσω</button>';
+const badge=()=>S.sample?'<p class="note">Παράδειγμα με φανταστικά ποσά.</p>':'';
+const files='<h2>Αντίγραφο ασφαλείας</h2><p class="mut">Το Safari μπορεί να σβήσει το ιστορικό. Κράτα αντίγραφο.</p><button data-a="export">Αποθήκευση αρχείου</button><p><label>Επαναφορά από αρχείο<input type="file" data-file accept=".json"></label></p>';
+const views={
+home:()=>`<div class="two"><div><h1>Κατάλαβε τα κοινόχρηστά σου</h1><p>Τι πληρώνεις, γιατί άλλαξε και τι να ρωτήσεις.</p>
+<ol class="steps"><li>Φωτογράφισε ή γράψε τα ποσά</li><li>Δες τι σημαίνουν</li><li>Ρώτα τον διαχειριστή</li></ol>
+<p><button class="link" data-a="sample">Δες παράδειγμα</button></p><p><button class="link" data-a="type">Γράψε τα ποσά</button></p><p><button class="link" data-a="settings">Άλλαξες συσκευή;</button></p></div>
+<div class="house big"><div class="roof"></div>${['heat','power','water','clean','lift'].map((k,x)=>`<div class="floor" style="--c:${T[k][3]};--d:${4-x}">${T[k][0]}<span class="win"></span></div>`).join('')}</div></div>${bar('photo','Ξεκίνα')}`,
+photo:()=>`${back}<h1>Φωτογράφισε τον λογαριασμό</h1><p class="note">Κάλυψε πρώτα ονόματα και διεύθυνση. Η φωτογραφία στέλνεται στη Google (Gemini) για ανάγνωση. Η εφαρμογή δεν την αποθηκεύει.</p>
+<label>Το διαμέρισμά σου, όπως γράφεται στον λογαριασμό<input id="flat" maxlength="10" placeholder="π.χ. Α2" value="${esc(flat)}"></label>
+<label>Αυτός ο μήνας<input type="file" id="f1" accept="image/*"></label><label>Προηγούμενος μήνας (προαιρετικό)<input type="file" id="f2" accept="image/*"></label>
+${error?`<p class="note err" role="alert">${error}</p>`:''}<p><button class="link" data-a="type">Γράψε τα ποσά χωρίς φωτογραφία</button></p>${bar('read','Διάβασε τον λογαριασμό')}`,
+loading:()=>`<div class="house big load" role="status" aria-label="Διαβάζω τον λογαριασμό"><div class="roof"></div>${[0,1,2,3].map(x=>`<div class="floor" style="--c:var(--acc);--d:${x}"><span class="win"></span><span class="win"></span></div>`).join('')}</div><h2>Διαβάζω τον λογαριασμό…</h2><p>Συνήθως παίρνει λίγα δευτερόλεπτα.</p>${bar('back','Ακύρωση')}`,
+search:()=>`<h1>Τι σημαίνει αυτή η χρέωση;</h1><label>Αναζήτηση<input type="search" data-q placeholder="π.χ. ασανσέρ"></label>${Object.entries(T).filter(([k])=>k!='other').map(([k,t])=>`<details data-t="${norm(t[0]+' '+t[2]+(k.startsWith('lift')?' ασανσερ':'')+(k=='power'?' δεη':''))}"><summary><b>${t[0]}</b></summary><p>${t[2]}</p><p>Συνήθως: ${WHO[t[1]]} (γενική καθοδήγηση)</p><ul>${TIPS[k][2].map(x=>`<li>${x}</li>`).join('')}</ul></details>`).join('')}<p class="box" id="none" hidden>Δεν βρέθηκε. Δοκίμασε άλλη λέξη.</p>${bar('type','Γράψε τα ποσά')}`,
+settings:()=>`<h1>Ρυθμίσεις</h1><div class="two"><div><h2>Εμφάνιση</h2><div class="box">${[['theme','Θέμα',[['','Όπως η συσκευή'],['light','Φωτεινό'],['dark','Σκούρο']]],['size','Μέγεθος κειμένου',[['','Κανονικό'],['big','Μεγάλο']]],['motion','Κίνηση',[['','Ενεργή'],['off','Ανενεργή']]]].map(([k,l,o])=>`<label>${l}<select data-set="${k}">${o.map(([v,t])=>`<option value="${v}"${prefs()[k]==v?' selected':''}>${t}</option>`).join('')}</select></label>`).join('')}</div></div>
+<div><h2>Όριο εξόδων</h2><div class="box"><label>Ειδοποίησέ με πάνω από (€)<input data-set="limit" inputmode="decimal" value="${esc(mem.limit||'')}"></label></div><h2>Τα δεδομένα μου</h2><div class="box"><p>Κατέβασε ό,τι έχεις αποθηκεύσει.</p><button data-a="export">Αντίγραφο για άλλη συσκευή</button> <button data-a="csv">Αρχείο για Excel</button><p><label>Ανέβασμα αντιγράφου<input type="file" data-file accept=".json"></label></p><button data-a="wipe">Διαγραφή όλων</button></div></div></div>`,
+wrap:()=>{const h=history_();if(!h.length)return `<h1>Wrapped</h1><p class="box">Χρειάζεται τουλάχιστον έναν αποθηκευμένο λογαριασμό.</p>${bar('type','Γράψε τα ποσά')}`;
+const sl=slides(h),i=Math.min(W.i,sl.length-1),[c,a,b,d]=sl[i];
+return `<p><button data-a="per" aria-pressed="${!W.year}">Μήνας</button> <button data-a="per" data-y="1" aria-pressed="${W.year}">Χρονιά</button></p>${badge()}<div class="story" style="--c:${c}"><div class="prog">${sl.map((_,x)=>`<i class="${x<=i?'on':''}"></i>`).join('')}</div><p>${a}</p><strong>${b}</strong><p>${d}</p></div>${bar('slide',i==sl.length-1?'Ξανά από την αρχή':'Επόμενο')}`},
+edit:()=>`${back}<h1>Έλεγξε τα ποσά</h1>${badge()}<label>Μήνας λογαριασμού<input type="month" data-m value="${S.m}"></label><p>Γράψε ό,τι αναλογεί στο διαμέρισμά σου, όχι τα σύνολα της πολυκατοικίας. Ο προηγούμενος μήνας είναι προαιρετικός.</p>
+${S.scope=='building'?'<p class="note err">Διάβασα σύνολα της πολυκατοικίας, όχι το μερίδιό σου. Διόρθωσε τα ποσά.</p>':''}<div id="check">${check()}</div><div class="box"><label>Γρήγορη καταχώριση<input id="quick" placeholder="θέρμανση 45, ασανσέρ 12"></label><button data-a="quick">Συμπλήρωσε</button></div>
+${S.items.map((i,x)=>`<div class="box row" data-x="${x}"><div class="full"><select data-f="k" aria-label="Είδος χρέωσης">${Object.keys(T).map(k=>`<option value="${k}"${k==i.k?' selected':''}>${T[k][0]}</option>`).join('')}</select><button data-a="del" aria-label="Αφαίρεση: ${esc(name(i))}">✕</button></div>
+${i.k=='other'?`<div class="full"><input data-f="n" value="${esc(i.n)}" placeholder="Όνομα χρέωσης" aria-label="Όνομα χρέωσης"></div>`:''}
+${[['c','Αυτός ο μήνας (€)'],['p','Προηγούμενος (€)']].map(([f,l])=>`<label>${l}<input data-f="${f}" inputmode="decimal" value="${esc(i[f])}" aria-invalid="${Number.isNaN(cents(i[f]))}">${f=='c'?lastVal(i):''}</label>`).join('')}</div>`).join('')||'<p class="box">Δεν υπάρχουν χρεώσεις. Πρόσθεσε την πρώτη.</p>'}
+<button data-a="add">+ Προσθήκη χρέωσης</button>${error?`<p class="note err" role="alert">${error}</p>`:''}${bar('done','Δες την ανάλυση')}`,
+result:()=>{const a=data(),now=sum(a,'now'),was=sum(a,'was'),cmp=hasPrev(),max=sum(a.map(i=>({v:Math.max(i.now,0)})),'v')||1;
+return `${back}${badge()}<div class="two"><div><p class="mut">Σύνολο, ${mName(S.m)}</p><div class="total" data-n="${now}">${eur(now)}</div>
+<p>${cmp?`${delta(now-was)} σε σχέση με: ${vsName()} (${eur(was)})`:'Πρόσθεσε τον προηγούμενο μήνα για να δεις τι άλλαξε.'}</p>
+${flags()}<label>Σύγκριση με<select data-vs><option value="">Προηγούμενο μήνα</option>${history_().filter(r=>r.m!=S.m).reverse().map(r=>`<option value="${r.m}"${r.m==S.vs?' selected':''}>${mName(r.m)}</option>`).join('')}</select></label>
+<p><button data-a="stats">Στατιστικά</button> <button data-a="save">Πλήρωσε λιγότερα</button></p>
+<div class="house"><div class="roof"></div>${a.map((i,x)=>i.now>0?`<button class="floor" data-a="floor" data-x="${x}" style="--c:${T[i.k][3]};min-height:${Math.max(48,Math.round(i.now/max*300))}px"><span>${esc(name(i))}</span><span class="win"></span><b>${eur(i.now)}</b></button>`:'').join('')}</div>
+<p class="mut">Κάθε όροφος είναι μια χρέωση. Όσο ψηλότερος, τόσο ακριβότερη.</p>
+</div><div><h2>Ποιος συνήθως πληρώνει</h2><div class="split box">${Object.keys(WHO).map(w=>`<div>${WHO[w]}<b>${eur(sum(a.filter(i=>T[i.k][1]==w),'now'))}</b></div>`).join('')}</div>
+<p class="mut">Γενική καθοδήγηση, όχι νομική συμβουλή. Ισχύει πρώτα ό,τι γράφει το μισθωτήριο και ο κανονισμός της πολυκατοικίας.</p>
+<h2>Οι χρεώσεις με απλά λόγια</h2>${a.map((i,x)=>`<details id="d${x}"><summary><span>${esc(name(i))}</span><span><b>${eur(i.now)}</b><br>${cmp?delta(i.now-i.was):''}</span></summary><p>${T[i.k][2]}</p><p><b>Συνήθως: ${WHO[T[i.k][1]]}</b></p></details>`).join('')}
+<h2>Για τον επόμενο μήνα</h2><p>Κράτα τον σύνδεσμο (π.χ. στείλ’ τον στον εαυτό σου). Περιέχει τα ποσά σου.</p><button data-a="link">Αντιγραφή συνδέσμου</button> <button data-a="next">Πέρασε νέο μήνα</button> <button data-a="edit">Διόρθωση ποσών</button></div></div>${bar('ask','Ερωτήσεις για τον διαχειριστή')}`},
+save:()=>`${back}<h1>Πλήρωσε λιγότερα</h1>${badge()}<p>Πρώτα όσα ανέβηκαν περισσότερο.</p>${data().filter(i=>i.now>0).sort((a,b)=>(b.now-b.was)-(a.now-a.was)).map(i=>`<div class="box"><b>${esc(name(i))}: ${eur(i.now)}</b> ${hasPrev()?delta(i.now-i.was):''}<ul>${TIPS[i.k][2].map(t=>`<li>${t}</li>`).join('')}</ul></div>`).join('')}${bar('home','Αρχική')}`,
+stats:()=>{const h=history_();if(!h.length)return `${back}<h1>Ιστορικό</h1><p class="box">Δεν έχεις αποθηκεύσει λογαριασμό ακόμη.</p>${files}${bar('type','Γράψε τον πρώτο')}`;
+const t=h.map(total),avg=Math.round(t.reduce((a,b)=>a+b,0)/h.length),last=h[h.length-1],top=Math.max(...t,1),year=last.m.slice(0,4),ly=h.find(r=>r.m==shift(last.m,-12)),cat={};
+h.forEach(r=>r.items.forEach(([k,c,n])=>{const key=k=='other'&&n?n:T[k][0];cat[key]=(cat[key]||0)+(cents(c)||0)}));
+const line=(a,b)=>`<p>${a}: <b>${b}</b></p>`,all=Object.values(cat).reduce((a,b)=>a+b,0)||1;
+return `${back}<h1>Στατιστικά</h1>${badge()}<div class="two"><div>${calendar(h)}<div class="chart">${h.slice(-12).map(r=>`<div><small>${Math.round(total(r)/100)}€</small><i style="height:${Math.max(3,total(r)/top*120)}px"></i><small>${mName(r.m,'short')}</small></div>`).join('')}</div>
+<div class="box">${line('Μέσος όρος ανά μήνα',eur(avg))}${line('Τελευταίος μήνας σε σχέση με τον μέσο όρο',delta(total(last)-avg))}${line('Ακριβότερος μήνας',mName(h[t.indexOf(Math.max(...t))].m))}${line('Φθηνότερος μήνας',mName(h[t.indexOf(Math.min(...t))].m))}${line('Σύνολο '+year,eur(h.filter(r=>r.m.startsWith(year)).reduce((a,r)=>a+total(r),0)))}${ly?line('Σε σχέση με τον ίδιο μήνα πέρσι',delta(total(last)-total(ly))):''}</div>
+</div><div><div class="box">${estimate(h)}</div><h2>Πού πάνε τα λεφτά</h2><div class="box">${Object.entries(cat).sort((a,b)=>b[1]-a[1]).map(([k,v])=>line(esc(k),`${eur(v)} (${Math.round(v/all*100)}%)`)).join('')}</div>
+<h2>Λογαριασμοί</h2>${[...h].reverse().map(r=>`<div class="box"><p>${mName(r.m)}: <b>${eur(total(r))}</b></p><button data-a="open" data-m2="${r.m}">Άνοιγμα</button> ${S.sample?'':`<button data-a="remove" data-m2="${r.m}">Διαγραφή</button>`}</div>`).join('')}${S.sample?'':files}</div></div>${bar('wrap','Δες το Wrapped')}`},
+ask:()=>`${back}<h1>Τι να ρωτήσεις</h1>${badge()}${questions().map((q,x)=>`<div class="box"><p>${esc(q.t)}</p>${q.k?`<details><summary>Τι μπορεί να σου απαντήσουν</summary><p>${TIPS[q.k][0]}</p><p><b>Έλεγξέ το. Ζήτα:</b> ${TIPS[q.k][1]}</p></details>`:''}<button data-a="copy" data-x="${x}">Αντιγραφή</button> <button data-a="share" data-x="${x}">Κοινοποίηση</button></div>`).join('')}${bar('home','Αρχική')}`};
+const P={find:'M11 4a7 7 0 1 0 0 14a7 7 0 0 0 0-14zM16 16l5 5',home:'M3 11l9-8 9 8M5 10v10h14V10',pen:'M4 20l4-1L19 8l-3-3L5 16z',cal:'M4 6h16v14H4zM4 10h16M8 3v5M16 3v5',star:'M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z',up:'M12 16V4M7 9l5-5 5 5M5 20h14',gear:'M4 7h10M18 7h2M4 17h2M10 17h10M14 4v6M6 14v6'};
+const icon=n=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+function prefs(){try{return {theme:'',size:'',motion:'',...JSON.parse(localStorage.getItem('koin-prefs'))}}catch{return {theme:'',size:'',motion:''}}}
+let mem=prefs(),W={i:0,year:false},Y=0,last='';
+function apply(){Object.assign(document.documentElement.dataset,mem)}
+function calendar(h){const y=Y||+h[h.length-1].m.slice(0,4),max=Math.max(...h.map(total),1);
+return `<div class="cal"><div class="calh"><button data-a="year" data-y="${y-1}" aria-label="Προηγούμενη χρονιά">‹</button><b>${y}</b><button data-a="year" data-y="${y+1}" aria-label="Επόμενη χρονιά">›</button></div>${Array.from({length:12},(_,x)=>{const m=y+'-'+String(x+1).padStart(2,'0'),q=h.find(r=>r.m==m);return `<button class="day${q?' has':''}" style="--d:${x};--h:${q?total(q)/max*100:0}%" data-a="${q?'open':'addm'}" data-m2="${m}"><span>${mName(m,'short').split(/[ /]/)[0]}</span><b>${q?Math.round(total(q)/100)+'€':'+'}</b></button>`}).join('')}</div>`}
+function slides(h){const l=h[h.length-1],y=l.m.slice(0,4),set=W.year?h.filter(r=>r.m.startsWith(y)):[l],cat={};set.forEach(r=>r.items.forEach(([k,c])=>cat[k]=(cat[k]||0)+(cents(c)||0)));
+const [k,v]=Object.entries(cat).sort((a,b)=>b[1]-a[1])[0]||['other',0],sum_=set.reduce((a,r)=>a+total(r),0),top=[...set].sort((a,b)=>total(b)-total(a))[0],prev=h.find(r=>r.m==shift(l.m,-1)),name_=W.year?y:mName(l.m);
+return [['#12664f','Τα κοινόχρηστά σου',name_,W.year?`${set.length} λογαριασμοί στο ημερολόγιο`:'Πάμε να δούμε'],['#2f5d8a','Συνολικά πλήρωσες',eur(sum_),W.year?`Περίπου ${eur(Math.round(sum_/set.length))} τον μήνα`:''],[T[k][3],'Πρωταθλητής εξόδων',T[k][0],eur(v)],
+W.year?['#8a3f73','Ο πιο ακριβός μήνας',mName(top.m),eur(total(top))]:['#8a3f73','Σε σχέση με τον προηγούμενο',prev?(total(l)>total(prev)?'+':'')+eur(total(l)-total(prev)):'Πρώτος μήνας',''],['#9a4a3a','Ένα πράγμα να δοκιμάσεις',T[k][0],TIPS[k][2][0]]]}
+function render(){const key=screen+W.i+Y,fresh=key!=last;last=key;
+$('#top').innerHTML=`<button class="logo" data-a="home"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v3H5z M7 10h18v19H7z"/><path class="w" d="M10 13h4v4h-4zM18 13h4v4h-4zM10 20h4v4h-4zM18 20h4v9h-4z"/></svg><span>Κοινόχρηστα</span></button><nav>${[['home','home','Αρχική'],['hist','cal','Ημερολόγιο'],['wrap','star','Wrapped'],['search','find','Αναζήτηση'],['settings','gear','Ρυθμίσεις']].map(([a,i,t])=>`<button data-a="${a}"${screen==a||a=='hist'&&screen=='stats'?' aria-current="page"':''}>${icon(i)}<span>${t}</span></button>`).join('')}</nav>`;
+const e=$('#app');e.className=fresh?'in':'';e.innerHTML=views[screen]();
+const n=e.querySelector('[data-n]');if(n&&fresh&&mem.motion!='off'&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const end=+n.dataset.n,t0=performance.now();const step=t=>{const q=Math.min(1,(t-t0)/700);n.textContent=eur(Math.round(end*(1-(1-q)**3)));if(q<1)requestAnimationFrame(step)};requestAnimationFrame(step)}}
+apply();
+const blank=()=>['heat','power','clean','lift','admin'].map(k=>item([k]));
+function fill(){const b=history_().find(r=>r.m==shift(S.m,-1));if(!b||S.sample||typed())return;b.items.forEach(([k,c,n])=>{const i=S.items.find(i=>i.k==k&&i.n==n&&!i.p);if(i)i.p=c;else S.items.push(item([k,'',c,n]))})}
+const lastRec=()=>history_().filter(r=>r.m<S.m).pop();
+function lastVal(i){const x=lastRec()?.items.find(y=>y[0]==i.k&&y[2]==i.n);return x&&x[1]?`<small>Τελευταία φορά: ${eur(cents(x[1])||0)}</small>`:''}
+function template(){const l=lastRec();if(!l){S.items=blank();return}const adj=l.m==shift(S.m,-1);S.items=l.items.map(([k,c,n])=>item([k,'',adj?c:'',n]));if(!adj)S.vs=l.m}
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ς/g,'σ');
+const WORDS={liftfix:/(ασανσ|ανελκ).*(επισκ|βλαβ)|(επισκ|βλαβ).*(ασανσ|ανελκ)/,lift:/ασανσ|ανελκ/,heat:/θερμ|πετρελ|αεριο/,power:/ρευμα|δεη|ηλεκτρ|φωσ/,water:/(^|\s)νερ|υδρευ|ευδαπ|ευαθ/,clean:/καθαρ/,admin:/διαχ/,reserve:/αποθεμ/,fix:/επισκ|υδραυλ/};
+function quick(text){let n=0;for(const m of text.matchAll(/(\D+?)\s*(\d{1,3}(?:\.\d{3})+(?:,\d{1,2})?|\d+(?:[.,]\d{1,2})?)(?:\s*(?:€|ευρώ))?/g)){const label=m[1].replace(/^[\s,;.€+]+|[\s:=-]+$/g,'');if(!label)continue;
+const k=Object.keys(WORDS).find(k=>WORDS[k].test(norm(label)))||'other',nm=k=='other'?label:'';let i=S.items.find(i=>i.k==k&&i.n==nm);if(!i)S.items.push(i=item([k,'','',nm]));i.c=m[2].includes(',')?m[2]:m[2].replace(/\.(?=\d{3})/g,'');n++}return n}
+function flags(){const past=history_().filter(r=>r.m<S.m),a=data(),lim=cents(mem.limit||''),now=sum(a,'now');const out=lim>0&&now>lim?[`<p class="note err" role="alert">Ξεπέρασες το όριό σου (${eur(lim)}) κατά ${eur(now-lim)}.</p>`]:[];
+a.filter(i=>i.now>0).forEach(i=>{const v=past.flatMap(r=>r.items.filter(y=>y[0]==i.k&&y[2]==i.n).map(y=>cents(y[1])||0));if(v.length<2||out.length>3)return;const w=i.now<Math.min(...v)?'χαμηλότερο':i.now>Math.max(...v)?'υψηλότερο':'';if(w)out.push(`<p class="note">${esc(name(i))}: το ${w} ποσό ως τώρα.</p>`)});return out.join('')}
+function estimate(h){if(h.length<3)return '<p class="mut">Η εκτίμηση εμφανίζεται μετά από 3 λογαριασμούς.</p>';const t=h.slice(-3).map(total);return `<p>Εκτίμηση επόμενου μήνα: <b>${eur(Math.min(...t))} – ${eur(Math.max(...t))}</b></p><p class="mut">Από τους 3 τελευταίους λογαριασμούς. Δεν υπολογίζει την εποχή ή έκτακτα έξοδα.</p>`}
+let flat='',ctl=null;
+const MSG={nokey:'Η ανάγνωση φωτογραφίας δεν είναι ενεργή ακόμη. Γράψε τα ποσά.',rate:'Πολλές προσπάθειες. Δοκίμασε σε 10 λεπτά.',size:'Η φωτογραφία είναι πολύ μεγάλη.',empty:'Δεν βρήκα ποσά. Δοκίμασε πιο καθαρή φωτογραφία ή γράψε τα.',file:'Δεν άνοιξε η εικόνα. Δοκίμασε JPG ή PNG.'};
+async function shrink(file){let img;try{img=await createImageBitmap(file)}catch{throw Error('file')}const k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);let q=.85,d;do{d=c.toDataURL('image/jpeg',q).split(',')[1];q-=.15}while(d.length>1400000&&q>.3);return d}
+async function readPhoto(file,signal){const res=await fetch('/api/read',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({image:await shrink(file),flat}),signal});const j=await res.json().catch(()=>({}));if(!res.ok||!j.items)throw Error(j.error||'ai');return j}
+const str=v=>v.toFixed(2).replace('.',',');
+function check(){if(S.total==null)return '';const t=S.items.reduce((a,i)=>a+(cents(i.c)||0),0),w=Math.round(S.total*100);return t==w?`<p class="note">✓ Το άθροισμα συμφωνεί με τον λογαριασμό (${eur(w)}).</p>`:`<p class="note err">Οι γραμμές βγάζουν ${eur(t)}, ο λογαριασμός γράφει ${eur(w)}. Έλεγξε τα ποσά.</p>`}
+const act={
+photo(){go('photo')},
+async read(){const f1=$('#f1').files[0],f2=$('#f2').files[0];flat=$('#flat').value;if(!f1){error='Διάλεξε πρώτα φωτογραφία.';return render()}
+const c=ctl=new AbortController(),timer=setTimeout(()=>c.abort('time'),60000);go('loading');
+try{const a=await readPhoto(f1,c.signal),b=f2&&await readPhoto(f2,c.signal);if(c.signal.aborted)return;
+S={sample:false,m:a.month||nowM(),total:a.total,scope:a.scope,items:a.items.map(x=>item([x.k,str(x.amount),'',x.k=='other'?x.name:'']))};
+if(b)b.items.forEach(x=>{const n=x.k=='other'?x.name:'',i=S.items.find(i=>i.k==x.k&&i.n==n&&!i.p);if(i)i.p=str(x.amount);else S.items.push(item([x.k,'',str(x.amount),n]))});else fill();
+screen='edit';history.replaceState({s:'edit'},'');render()}
+catch(e){if(c.signal.aborted&&c.signal.reason!='time')return;screen='photo';history.replaceState({s:'photo'},'');error=MSG[e.message]||'Δεν μπόρεσα να διαβάσω τη φωτογραφία. Δοκίμασε ξανά ή γράψε τα ποσά.';render()}
+finally{clearTimeout(timer)}},
+search(){go('search')},
+quick(){const n=quick($('#quick').value);if(!n)return toast('Γράψε π.χ. θέρμανση 45, ασανσέρ 12');render();toast('Συμπληρώθηκαν: '+n)},
+settings(){go('settings')},wrap(){if(screen=='home')S={sample:false,m:nowM(),items:[]};W.i=0;go('wrap')},
+per(b){W={i:0,year:!!b.dataset.y};render()},slide(){W.i=(W.i+1)%5;render()},year(b){Y=+b.dataset.y;render()},
+addm(b){if(S.sample)return toast('Στο παράδειγμα δεν προστίθενται μήνες.');S={sample:false,m:b.dataset.m2,items:[]};template();go('edit')},
+csv(){const safe=t=>'"'+String(t).replace(/^[=+\-@](?!\d)/,"'$&").replace(/"/g,'""')+'"';const t=['Μήνας;Χρέωση;Ποσό',...load().flatMap(r=>r.items.map(([k,c,n])=>[r.m,n||T[k][0],c].map(safe).join(';')))].join('\r\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+t],{type:'text/csv'}));a.download='koinoxrista.csv';a.click()},
+wipe(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Πάτα ξανά: σβήνονται όλα';return}try{localStorage.removeItem(KEY);localStorage.removeItem('koin-prefs');mem={theme:'',size:'',motion:'',limit:''};Object.assign(document.documentElement.dataset,mem)}catch{}toast('Διαγράφηκαν όλα')},
+stats(){go('stats')},save(){go('save')},hist(){Y=0;if(!S.sample||screen=='home')S={sample:false,m:nowM(),items:[]};go('stats')},
+open(b){open_(b.dataset.m2);go('result')},
+remove(b){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Πάτα ξανά για διαγραφή';return}put(load().filter(r=>r.m!=b.dataset.m2));render()},
+export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(load())],{type:'application/json'}));a.download='koinoxrista-antigrafo.json';a.click()},
+sample(){S={m:'2026-12',sample:true,items:SAMPLE.map(item)};go('edit')},
+type(){S={sample:false,m:nowM(),items:[]};if(load().some(r=>r.m==S.m))open_(S.m);else template();go('edit')},
+next(){S={sample:S.sample,m:shift(S.m,1),items:S.items.map(i=>({...i,p:i.c,c:''}))};go('edit')},
+edit(){go('edit')},ask(){go('ask')},home(){go('home')},back(){history.back()},
+add(){S.items.push(item(['other']));render()},
+del(b){S.items.splice(b.closest('[data-x]').dataset.x,1);render()},
+done(){const v=S.items.map(i=>[cents(i.c),cents(i.p)]);
+if(v.flat().some(Number.isNaN))error='Διόρθωσε τα κόκκινα πεδία. Γράψε ποσά όπως 12,50.';
+else if(!v.some(([c])=>c!==''))error='Γράψε τουλάχιστον ένα ποσό αυτού του μήνα.';
+else{store();return go('result')}render()},
+floor(b){document.querySelectorAll('.lit').forEach(x=>x.classList.remove('lit'));b.classList.add('lit');const d=$('#d'+b.dataset.x);d.open=true;d.scrollIntoView({block:'center'})},
+link(){copy(link(),'Ο σύνδεσμος αντιγράφηκε')},
+copy(b){copy(questions()[b.dataset.x].t)},
+async share(b){const text=questions()[b.dataset.x].t;if(!navigator.share)return copy(text,'Η κοινοποίηση δεν υποστηρίζεται εδώ. Αντιγράφηκε.');try{await navigator.share({text})}catch(e){if(e.name!='AbortError')copy(text)}}};
+addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)act[b.dataset.a](b)});
+addEventListener('input',e=>{if(e.target.hasAttribute('data-q')){const q=norm(e.target.value);let n=0;document.querySelectorAll('[data-t]').forEach(d=>{d.hidden=!d.dataset.t.includes(q);n+=!d.hidden});$('#none').hidden=n>0;return}const f=e.target.dataset.f;if(!f||!e.target.closest('[data-x]'))return;const i=S.items[e.target.closest('[data-x]').dataset.x];i[f]=e.target.value;$('#check').innerHTML=check();if(f=='k')render();else if(f!='n')e.target.setAttribute('aria-invalid',Number.isNaN(cents(i[f])))});
+addEventListener('change',async e=>{const t=e.target;
+if(t.dataset.set){mem[t.dataset.set]=t.value;try{localStorage.setItem('koin-prefs',JSON.stringify(mem))}catch{}apply()}
+if(t.hasAttribute('data-vs')){S.vs=t.value;render()}if(t.hasAttribute('data-m')&&t.value){S.m=t.value;fill();render()}
+if(t.hasAttribute('data-file')&&t.files[0]){try{const n=clean(JSON.parse(await t.files[0].text()));if(!n.length)throw 0;if(put([...load().filter(r=>!n.some(x=>x.m==r.m)),...n])){render();toast('Το ιστορικό επανήλθε')}}catch{toast('Το αρχείο δεν διαβάζεται.')}}});
+let px=null;
+addEventListener('pointerdown',e=>px=e.target.closest('.story')?e.clientX:null);
+addEventListener('pointerup',e=>{if(px===null||screen!='wrap')return;const d=e.clientX-px;px=null;if(Math.abs(d)>40){W.i=(W.i+(d<0?1:4))%5;render()}});
+addEventListener('popstate',e=>{ctl?.abort('user');screen=e.state?.s||'home';if(screen=='loading')screen='photo';error='';render()});
+function start(){const h=location.hash;if(h.startsWith('#d=')){try{const [s,a,m]=JSON.parse(decodeURIComponent(atob(h.slice(3))));S={sample:!!s,m:/^\d{4}-\d\d$/.test(m)?m:nowM(),items:a.map(item)};screen='result'}catch{screen='home';setTimeout(()=>toast('Ο σύνδεσμος δεν διαβάζεται. Ξεκίνα από την αρχή.'))}}history.replaceState({s:'home'},'',location.pathname);if(screen=='result')history.pushState({s:screen},'',h);render()}
+addEventListener('hashchange',start);start();
+</script>
+</body>
+</html>
