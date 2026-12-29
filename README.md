@@ -1,6 +1,6 @@
 # Κοινόχρηστα, explained
 
-**Live app:** PASTE-YOUR-VERCEL-LINK-HERE
+**Live app:** (https://koinoxrista2.vercel.app/)
 
 Understand your Greek apartment building's common charges: what you pay, why it changed and what to ask the building manager.
 
